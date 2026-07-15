@@ -1,0 +1,9 @@
+/bin/
+*.class
+.DS_Store
+.project
+.classpath
+.settings/
+.vscode/
+.idea/
+*.iml
