@@ -14,13 +14,23 @@ public class SmartContactManagerApp {
         initializeSampleContacts();
         
         // Start zero-dependency REST HTTP Web Server in background daemon thread
+        int port = 8080;
+        String envPort = System.getenv("PORT");
+        if (envPort != null && !envPort.isEmpty()) {
+            try {
+                port = Integer.parseInt(envPort);
+            } catch (NumberFormatException e) {
+                // Fallback to default port
+            }
+        }
+
         try {
-            ContactWebServer webServer = new ContactWebServer(8080, manager);
+            ContactWebServer webServer = new ContactWebServer(port, manager);
             Thread serverThread = new Thread(webServer::start);
             serverThread.setDaemon(true);
             serverThread.start();
         } catch (Exception e) {
-            System.err.println("⚠️  Unable to start Web Server on port 8080: " + e.getMessage());
+            System.err.println("⚠️  Unable to start Web Server on port " + port + ": " + e.getMessage());
         }
 
         showWelcomeBanner();
