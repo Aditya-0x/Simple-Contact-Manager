@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Contact Manager</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body class="dark-theme">
+    <!-- Dynamic Liquid Blob Background -->
+    <div class="liquid-bg">
+        <div class="blob blob-purple"></div>
+        <div class="blob blob-blue"></div>
+        <div class="blob blob-pink"></div>
+    </div>
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+    <div class="app-container">
+        <!-- Sidebar Dashboard -->
+        <aside class="sidebar">
+            <div class="brand-section">
+                <div class="brand-logo-container">
+                    <svg class="brand-svg-logo" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="logo-grad-1" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse">
+                                <stop offset="0%" stop-color="#6366f1" />
+                                <stop offset="100%" stop-color="#a855f7" />
+                            </linearGradient>
+                            <linearGradient id="logo-grad-2" x1="32" y1="0" x2="0" y2="32" gradientUnits="userSpaceOnUse">
+                                <stop offset="0%" stop-color="#06b6d4" />
+                                <stop offset="100%" stop-color="#3b82f6" />
+                            </linearGradient>
+                            <filter id="logo-glow" x="-20%" y="-20%" width="140%" height="140%">
+                                <feGaussianBlur stdDeviation="1.5" result="blur" />
+                                <feComposite in="SourceGraphic" in2="blur" operator="over" />
+                            </filter>
+                        </defs>
+                        <path d="M12 6C8.68629 6 6 8.68629 6 12C6 15.3137 8.68629 18 12 18H20C23.3137 18 26 20.6863 26 24C26 27.3137 23.3137 30 20 30H12" stroke="url(#logo-grad-2)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.5" />
+                        <path d="M20 6H12C8.68629 6 6 8.68629 6 12C6 15.3137 8.68629 18 12 18H20C23.3137 18 26 20.6863 26 24C26 27.3137 23.3137 30 20 30" stroke="url(#logo-grad-1)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" filter="url(#logo-glow)" />
+                        <circle cx="12" cy="18" r="2.5" fill="#ffffff" />
+                        <circle cx="20" cy="18" r="2.5" fill="#ffffff" />
+                    </svg>
+                    <span class="brand-name">SmartContact</span>
+                    <span class="brand-badge">v1.0</span>
+                </div>
+            </div>
+
+            <!-- Dashboard Stats Widget -->
+            <div class="sidebar-section">
+                <div class="section-header">
+                    <h3 class="section-title">Overview</h3>
+                    <button class="sidebar-edit-icon" id="open-analytics-btn" title="View Workspace Analytics"><i class="fa-solid fa-chart-pie"></i></button>
+                </div>
+                <div class="unified-stats-card">
+                    <div class="stat-column">
+                        <span class="stat-num" id="stat-total">0</span>
+                        <span class="stat-label">Contacts</span>
+                    </div>
+                    <div class="stat-divider"></div>
+                    <div class="stat-column">
+                        <span class="stat-num" id="stat-favorites">0</span>
+                        <span class="stat-label">Favorites</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Categories / Tags Filter -->
+            <div class="sidebar-section">
+                <div class="section-header">
+                    <h3 class="section-title">Organizer Tags</h3>
+                    <div class="header-action-group">
+                        <button class="clear-filter-btn" id="clear-tag-filter" style="display: none;">Clear</button>
+                        <button class="sidebar-edit-icon" id="open-tag-manager-btn" title="Manage Organizer Tags"><i class="fa-solid fa-sliders"></i></button>
+                    </div>
+                </div>
+                <div class="tags-list" id="tags-sidebar-list">
+                    <!-- Dynamic tag buttons will be inserted here -->
+                </div>
+            </div>
+
+            <!-- Preferences / Theme Switcher -->
+            <div class="sidebar-footer">
+                <div class="theme-switcher" id="theme-switcher">
+                    <button class="theme-switcher-btn" data-theme="dark">
+                        <i class="fa-regular fa-moon"></i> <span>Dark</span>
+                    </button>
+                    <button class="theme-switcher-btn" data-theme="light">
+                        <i class="fa-regular fa-sun"></i> <span>Light</span>
+                    </button>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Workspace -->
+        <main class="main-content">
+            <!-- Mobile Header -->
+            <header class="mobile-header">
+                <button class="menu-toggle-btn" id="mobile-menu-btn" title="Open Menu">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+                <div class="mobile-logo-wrap">
+                    <svg class="brand-svg-logo" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 6C8.68629 6 6 8.68629 6 12C6 15.3137 8.68629 18 12 18H20C23.3137 18 26 20.6863 26 24C26 27.3137 23.3137 30 20 30H12" stroke="url(#logo-grad-2)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.5" />
+                        <path d="M20 6H12C8.68629 6 6 8.68629 6 12C6 15.3137 8.68629 18 12 18H20C23.3137 18 26 20.6863 26 24C26 27.3137 23.3137 30 20 30" stroke="url(#logo-grad-1)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+                        <circle cx="12" cy="18" r="2.5" fill="#ffffff" />
+                        <circle cx="20" cy="18" r="2.5" fill="#ffffff" />
+                    </svg>
+                    <span class="brand-name">SmartContact</span>
+                </div>
+                <button class="mobile-add-btn" id="mobile-add-btn" title="Add Contact">
+                    <i class="fa-solid fa-plus"></i>
+                </button>
+            </header>
+            <!-- Toolbar Header -->
+            <header class="toolbar">
+                <div class="search-wrapper">
+                    <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                    <input type="text" id="search-input" placeholder="Search by name, phone, email, company, or tag..." autocomplete="off">
+                </div>
+                
+                <div class="controls-wrapper">
+                    <div class="select-wrapper">
+                        <i class="fa-solid fa-arrow-down-a-z select-icon"></i>
+                        <select id="sort-select">
+                            <option value="fav-first">⭐ Favorites First</option>
+                            <option value="name-asc">🔤 Name (A-Z)</option>
+                            <option value="name-desc">🔤 Name (Z-A)</option>
+                        </select>
+                    </div>
+
+                    <!-- Export Actions Dropdown -->
+                    <div class="dropdown-wrapper" id="export-dropdown-wrap">
+                        <button class="btn btn-secondary dropdown-trigger" id="export-trigger-btn" title="Export Contacts">
+                            <i class="fa-solid fa-download"></i> <span>Export</span>
+                        </button>
+                        <div class="dropdown-menu" id="export-dropdown-menu">
+                            <button type="button" class="dropdown-item" id="export-csv-btn">
+                                <i class="fa-solid fa-file-csv"></i> <span>CSV File</span>
+                            </button>
+                            <button type="button" class="dropdown-item" id="export-json-btn">
+                                <i class="fa-solid fa-file-code"></i> <span>JSON File</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Import Actions Trigger -->
+                    <button class="btn btn-secondary" id="import-btn" title="Import Contacts">
+                        <i class="fa-solid fa-upload"></i> <span>Import</span>
+                    </button>
+                    <input type="file" id="import-file-input" style="display: none;" accept=".csv,.json">
+
+                    <button class="btn btn-primary" id="open-add-btn">
+                        <i class="fa-solid fa-user-plus"></i>
+                        <span>New Contact</span>
+                    </button>
+                </div>
+            </header>
+
+            <!-- Contacts Grid Container -->
+            <div class="content-body">
+                <div class="contacts-grid" id="contacts-grid">
+                    <!-- Dynamic Contact Cards loaded via JS -->
+                </div>
+
+                <!-- Empty State -->
+                <div class="empty-state" id="empty-state" style="display: none;">
+                    <div class="empty-icon-wrap">
+                        <i class="fa-regular fa-folder-open"></i>
+                    </div>
+                    <h3>No Contacts Found</h3>
+                    <p>Try refining your search terms or create a new contact to get started.</p>
+                    <button class="btn btn-secondary" id="empty-state-btn">
+                        <i class="fa-solid fa-user-plus"></i> Add New Contact
+                    </button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Add/Edit Modal (Glassmorphism Dialog Box) -->
+    <div class="modal-backdrop" id="contact-modal" style="display: none;">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h2 id="modal-title">Create Contact</h2>
+                <button class="close-btn" id="close-modal-btn">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            
+            <form id="contact-form" novalidate>
+                <input type="hidden" id="contact-id">
+                
+                <div class="form-body">
+                    <!-- Avatar Upload / Preset Select -->
+                    <div class="form-group">
+                        <label>Avatar / Profile Photo</label>
+                        <div class="avatar-select-container">
+                            <div class="avatar-presets-grid" id="avatar-presets-grid">
+                                <!-- Dynamic Memojis presets loaded via JS -->
+                            </div>
+                            <div class="avatar-upload-row">
+                                <label class="avatar-file-label" for="form-avatar-upload">
+                                    <i class="fa-solid fa-camera"></i> Upload Photo
+                                </label>
+                                <input type="file" id="form-avatar-upload" accept="image/*" style="display: none;">
+                                <button type="button" class="btn btn-danger btn-xs" id="clear-avatar-btn" style="display: none;">
+                                    <i class="fa-solid fa-trash-can"></i> Remove
+                                </button>
+                                <span class="label-helper" id="avatar-filename"></span>
+                            </div>
+                            <input type="hidden" id="form-avatar-value">
+                        </div>
+                    </div>
+
+                    <!-- Name Input -->
+                    <div class="form-group">
+                        <label for="form-name">Full Name <span class="required-star">*</span></label>
+                        <div class="input-wrapper">
+                            <i class="fa-regular fa-user input-icon"></i>
+                            <input type="text" id="form-name" placeholder="John Doe" required>
+                        </div>
+                        <span class="error-message" id="error-name"></span>
+                    </div>
+
+                    <!-- Phone Input -->
+                    <div class="form-group">
+                        <label for="form-phone">Phone Number <span class="required-star">*</span></label>
+                        <div class="input-wrapper">
+                            <i class="fa-solid fa-phone input-icon"></i>
+                            <input type="tel" id="form-phone" placeholder="+15550192834" required>
+                        </div>
+                        <span class="error-message" id="error-phone"></span>
+                    </div>
+
+                    <!-- Email Input -->
+                    <div class="form-group">
+                        <label for="form-email">Email Address <span class="required-star">*</span></label>
+                        <div class="input-wrapper">
+                            <i class="fa-regular fa-envelope input-icon"></i>
+                            <input type="email" id="form-email" placeholder="john.doe@company.com" required>
+                        </div>
+                        <span class="error-message" id="error-email"></span>
+                    </div>
+
+                    <!-- Company Input -->
+                    <div class="form-group">
+                        <label for="form-company">Company</label>
+                        <div class="input-wrapper">
+                            <i class="fa-solid fa-building input-icon"></i>
+                            <input type="text" id="form-company" placeholder="Acme Inc (optional)">
+                        </div>
+                        <span class="error-message" id="error-company"></span>
+                    </div>
+
+                    <!-- Tags Input -->
+                    <div class="form-group">
+                        <label for="form-tags">Tags <span class="label-helper">(comma separated)</span></label>
+                        <div class="input-wrapper">
+                            <i class="fa-solid fa-tags input-icon"></i>
+                            <input type="text" id="form-tags" placeholder="Work, Tech, Family (optional)">
+                        </div>
+                        <span class="error-message" id="error-tags"></span>
+                    </div>
+
+                    <!-- Favorite Toggle -->
+                    <div class="form-group row-group">
+                        <label class="toggle-label" for="form-favorite">
+                            <span>Add to Favorites</span>
+                            <span class="label-helper">Pin this contact to the top</span>
+                        </label>
+                        <label class="switch">
+                            <input type="checkbox" id="form-favorite">
+                            <span class="slider round"></span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" id="cancel-modal-btn">Cancel</button>
+                    <button type="submit" class="btn btn-primary" id="save-btn">
+                        <span id="save-btn-text">Save Contact</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Confirm Delete Modal -->
+    <div class="modal-backdrop" id="delete-modal" style="display: none;">
+        <div class="modal-card modal-confirm">
+            <div class="modal-header header-danger">
+                <h2>Delete Contact</h2>
+                <button class="close-btn" id="close-delete-modal-btn">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div class="modal-body confirm-body">
+                <div class="danger-icon-wrapper">
+                    <i class="fa-solid fa-circle-exclamation"></i>
+                </div>
+                <h3>Are you absolutely sure?</h3>
+                <p>This will permanently remove <strong id="delete-contact-name">the contact</strong> from your list. This action cannot be undone.</p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" id="cancel-delete-btn">Cancel</button>
+                <button type="button" class="btn btn-danger" id="confirm-delete-btn">Delete Contact</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Duplicate Contact Dialog (Confirm Save Anyway) -->
+    <div class="modal-backdrop" id="duplicate-modal" style="display: none;">
+        <div class="modal-card modal-confirm">
+            <div class="modal-header header-warning">
+                <h2>Duplicate Found</h2>
+                <button class="close-btn" id="close-duplicate-modal-btn">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div class="modal-body confirm-body">
+                <div class="warning-icon-wrapper">
+                    <i class="fa-solid fa-triangle-exclamation"></i>
+                </div>
+                <h3>Warning: Duplicate Contact Info</h3>
+                <p id="duplicate-modal-text">A contact with this phone number or email is already registered.</p>
+                <p>Do you want to save this contact anyway?</p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" id="cancel-duplicate-btn">Cancel</button>
+                <button type="button" class="btn btn-warning" id="confirm-duplicate-btn">Yes, Save Anyway</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide-out Detail Drawer (CRM Style) -->
+    <div class="detail-drawer" id="detail-drawer">
+        <div class="drawer-header">
+            <button class="drawer-close-btn" id="close-drawer-btn">
+                <i class="fa-solid fa-arrow-right"></i> Close
+            </button>
+            <button class="fav-btn" id="drawer-fav-btn">
+                <i class="fa-regular fa-star"></i>
+            </button>
+        </div>
+        
+        <div class="drawer-body">
+            <!-- Profile Overview Block -->
+            <div class="drawer-profile">
+                <div class="drawer-avatar" id="drawer-avatar"></div>
+                <h2 class="drawer-name" id="drawer-name">Name</h2>
+                <p class="drawer-company" id="drawer-company"><i class="fa-solid fa-briefcase"></i> Company</p>
+                <span class="drawer-date" id="drawer-date">Added on YYYY-MM-DD</span>
+            </div>
+
+            <!-- Field listings -->
+            <div class="drawer-details">
+                <div class="detail-row">
+                    <i class="fa-solid fa-phone"></i>
+                    <a href="" id="drawer-phone">Phone</a>
+                </div>
+                <div class="detail-row">
+                    <i class="fa-regular fa-envelope"></i>
+                    <a href="" id="drawer-email">Email</a>
+                </div>
+                <div class="drawer-tags-wrap" id="drawer-tags-wrap">
+                    <!-- Dynamic tag pills -->
+                </div>
+            </div>
+
+            <!-- Interactive Notes log -->
+            <div class="drawer-notes-section">
+                <h3>Notes / Log</h3>
+                <textarea id="drawer-notes-input" placeholder="Type contact follow-up details, meeting logs, or special instructions here... (saved automatically)"></textarea>
+                <div class="notes-status" id="notes-status">All changes saved</div>
+            </div>
+
+            <!-- Interactive Share QR Button -->
+            <div class="drawer-actions">
+                <button class="btn btn-secondary w-full" id="drawer-qr-btn">
+                    <i class="fa-solid fa-qrcode"></i> Share Contact Card QR
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Global Tag Manager Modal -->
+    <div class="modal-backdrop" id="tag-manager-modal" style="display: none;">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h2>Manage Organizer Tags</h2>
+                <button class="close-btn" id="close-tag-modal-btn">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div class="form-body">
+                <p class="label-helper" style="margin-bottom: 12px;">Rename or delete tags globally. This changes tags across all matching contacts.</p>
+                <div class="tag-manager-list" id="tag-manager-list">
+                    <!-- Dynamic rows loaded via JS -->
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" id="close-tag-manager-btn">Done</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Interactive Analytics Modal -->
+    <div class="modal-backdrop" id="analytics-modal" style="display: none;">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h2>Workspace Analytics</h2>
+                <button class="close-btn" id="close-analytics-modal-btn">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div class="form-body analytics-body">
+                <div class="analytics-row">
+                    <!-- Favorites Doughnut/Circle Chart -->
+                    <div class="analytics-card progress-circle-card">
+                        <h3>Favorites Distribution</h3>
+                        <div class="progress-ring-wrap">
+                            <svg class="progress-ring" width="100" height="100">
+                                <circle class="progress-ring-circle-bg" cx="50" cy="50" r="40" stroke-width="8"></circle>
+                                <circle class="progress-ring-circle" id="analytics-ring-bar" cx="50" cy="50" r="40" stroke-width="8" stroke-dasharray="251.2" stroke-dashoffset="251.2"></circle>
+                            </svg>
+                            <span class="progress-ring-text" id="analytics-fav-percent">0%</span>
+                        </div>
+                        <p class="label-helper" id="analytics-fav-text">0/0 contacts pinned</p>
+                    </div>
+                </div>
+
+                <!-- Company Size Ranking (Horizontal Graph) -->
+                <div class="analytics-card">
+                    <h3>Top Organization Distribution</h3>
+                    <div class="charts-bar-list" id="analytics-company-list">
+                        <!-- Dynamic list of companies and bars -->
+                    </div>
+                </div>
+
+                <!-- Tag Frequency Ranking -->
+                <div class="analytics-card">
+                    <h3>Organizer Tags Frequency</h3>
+                    <div class="charts-bar-list" id="analytics-tag-list">
+                        <!-- Dynamic list of tags and bars -->
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" id="close-analytics-btn">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- vCard QR Code Card Modal -->
+    <div class="modal-backdrop" id="qr-modal" style="display: none;">
+        <div class="modal-card modal-confirm">
+            <div class="modal-header">
+                <h2>Share Contact Card</h2>
+                <button class="close-btn" id="close-qr-modal-btn">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div class="modal-body confirm-body">
+                <div class="qr-container">
+                    <img id="qr-code-img" src="" alt="Contact vCard QR Code">
+                </div>
+                <h3 id="qr-contact-name">Jane Doe</h3>
+                <p class="label-helper">Scan with phone camera to instantly save to your address book.</p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" id="close-qr-btn">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Alerts Container -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <!-- Script file -->
+    <script src="/app.js"></script>
+</body>
+</html>

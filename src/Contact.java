@@ -14,14 +14,27 @@ public class Contact {
     private String company;
     private List<String> tags;
     private boolean isFavorite;
+    private String notes;
+    private String avatar;
+    private String dateAdded;
 
     // Create a new contact with a randomized short identifier (first 8 chars of a UUID)
     public Contact(String name, String phoneNumber, String email, String company, List<String> tags, boolean isFavorite) {
-        this(UUID.randomUUID().toString().substring(0, 8), name, phoneNumber, email, company, tags, isFavorite);
+        this(UUID.randomUUID().toString().substring(0, 8), name, phoneNumber, email, company, tags, isFavorite, "", "", java.time.LocalDate.now().toString());
     }
 
     // Create a contact with a pre-existing or specific ID (used for loading and testing)
     public Contact(String id, String name, String phoneNumber, String email, String company, List<String> tags, boolean isFavorite) {
+        this(id, name, phoneNumber, email, company, tags, isFavorite, "", "", java.time.LocalDate.now().toString());
+    }
+
+    // Create a new contact with all fields, generating a random ID
+    public Contact(String name, String phoneNumber, String email, String company, List<String> tags, boolean isFavorite, String notes, String avatar, String dateAdded) {
+        this(UUID.randomUUID().toString().substring(0, 8), name, phoneNumber, email, company, tags, isFavorite, notes, avatar, dateAdded);
+    }
+
+    // Create a contact with all fields (fully featured constructor)
+    public Contact(String id, String name, String phoneNumber, String email, String company, List<String> tags, boolean isFavorite, String notes, String avatar, String dateAdded) {
         this.id = Objects.requireNonNull(id, "Contact ID cannot be null");
         this.name = name;
         this.phoneNumber = phoneNumber;
@@ -29,6 +42,13 @@ public class Contact {
         this.company = company != null ? company : "";
         this.tags = tags != null ? new ArrayList<>(tags) : new ArrayList<>();
         this.isFavorite = isFavorite;
+        this.notes = notes != null ? notes : "";
+        this.avatar = avatar != null ? avatar : "";
+        if (dateAdded == null || dateAdded.isEmpty()) {
+            this.dateAdded = java.time.LocalDate.now().toString();
+        } else {
+            this.dateAdded = dateAdded;
+        }
     }
 
     public String getId() {
@@ -81,6 +101,34 @@ public class Contact {
 
     public void setFavorite(boolean favorite) {
         isFavorite = favorite;
+    }
+
+    public String getNotes() {
+        return notes;
+    }
+
+    public void setNotes(String notes) {
+        this.notes = notes != null ? notes : "";
+    }
+
+    public String getAvatar() {
+        return avatar;
+    }
+
+    public void setAvatar(String avatar) {
+        this.avatar = avatar != null ? avatar : "";
+    }
+
+    public String getDateAdded() {
+        return dateAdded;
+    }
+
+    public void setDateAdded(String dateAdded) {
+        if (dateAdded == null || dateAdded.isEmpty()) {
+            this.dateAdded = java.time.LocalDate.now().toString();
+        } else {
+            this.dateAdded = dateAdded;
+        }
     }
 
     @Override

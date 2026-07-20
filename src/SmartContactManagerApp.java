@@ -12,6 +12,17 @@ public class SmartContactManagerApp {
 
     public static void main(String[] args) {
         initializeSampleContacts();
+        
+        // Start zero-dependency REST HTTP Web Server in background daemon thread
+        try {
+            ContactWebServer webServer = new ContactWebServer(8080, manager);
+            Thread serverThread = new Thread(webServer::start);
+            serverThread.setDaemon(true);
+            serverThread.start();
+        } catch (Exception e) {
+            System.err.println("⚠️  Unable to start Web Server on port 8080: " + e.getMessage());
+        }
+
         showWelcomeBanner();
 
         boolean running = true;
@@ -46,6 +57,8 @@ public class SmartContactManagerApp {
         System.out.println("┌────────────────────────────────────────────────────────┐");
         System.out.println("│              ✦ SMART CONTACT MANAGER ✦                 │");
         System.out.println("│       An intuitive, clean & modern organizer           │");
+        System.out.println("├────────────────────────────────────────────────────────┤");
+        System.out.println("│       👉 Web Interface: http://localhost:8080          │");
         System.out.println("└────────────────────────────────────────────────────────┘");
     }
 
@@ -322,9 +335,19 @@ public class SmartContactManagerApp {
         try {
             return scanner.nextLine();
         } catch (Exception e) {
-            System.out.println("\n[System] Input stream closed. Exiting application.");
-            System.exit(0);
+            System.out.println("\n[System] Console input closed. Web interface remains active at http://localhost:8080");
+            keepWebServerAlive();
             return "";
+        }
+    }
+
+    private static void keepWebServerAlive() {
+        while (true) {
+            try {
+                Thread.sleep(60000);
+            } catch (InterruptedException ie) {
+                break;
+            }
         }
     }
 

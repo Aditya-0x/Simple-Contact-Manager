@@ -41,6 +41,11 @@ public class ContactManager {
         current.setCompany(updated.getCompany());
         current.setTags(updated.getTags());
         current.setFavorite(updated.isFavorite());
+        current.setNotes(updated.getNotes());
+        current.setAvatar(updated.getAvatar());
+        if (updated.getDateAdded() != null && !updated.getDateAdded().isEmpty()) {
+            current.setDateAdded(updated.getDateAdded());
+        }
         return true;
     }
 
