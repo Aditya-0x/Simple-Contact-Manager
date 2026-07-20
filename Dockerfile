@@ -1,11 +1,11 @@
 # Build stage
-FROM openjdk:21-slim AS build
+FROM eclipse-temurin:21-jdk AS build
 WORKDIR /app
 COPY . .
-RUN javac -d bin src/*.java
+RUN mkdir -p bin && find src -name "*.java" > sources.txt && javac -d bin @sources.txt
 
 # Run stage
-FROM openjdk:21-slim
+FROM eclipse-temurin:21-jre
 WORKDIR /app
 COPY --from=build /app/bin ./bin
 COPY --from=build /app/web ./web
