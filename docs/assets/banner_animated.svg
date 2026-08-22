@@ -1,0 +1,274 @@
+<svg fill="none" viewBox="0 0 1200 420" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+  <foreignObject width="100%" height="100%">
+    <div xmlns="http://www.w3.org/1999/xhtml">
+      <style>
+        .container {
+          font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+          position: relative;
+          width: 1200px;
+          height: 420px;
+          background: radial-gradient(circle at 10% 20%, #0d1117 0%, #05070a 100%);
+          border-radius: 20px;
+          overflow: hidden;
+          box-shadow: 0 25px 60px rgba(0, 0, 0, 0.8), inset 0 0 0 1px rgba(255, 255, 255, 0.1);
+          color: #f0f6fc;
+          box-sizing: border-box;
+          padding: 40px 60px;
+        }
+
+        /* Animated Glowing Mesh Grid */
+        .grid-bg {
+          position: absolute;
+          top: 0; left: 0; right: 0; bottom: 0;
+          background-image: 
+            linear-gradient(rgba(56, 189, 248, 0.04) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(56, 189, 248, 0.04) 1px, transparent 1px);
+          background-size: 32px 32px;
+          mask-image: radial-gradient(circle at 50% 50%, black, transparent 85%);
+          pointer-events: none;
+        }
+
+        /* Glowing Orbs */
+        .orb-1 {
+          position: absolute;
+          top: -80px;
+          right: 40px;
+          width: 380px;
+          height: 380px;
+          background: radial-gradient(circle, rgba(59, 130, 246, 0.28) 0%, rgba(147, 51, 234, 0.15) 50%, transparent 70%);
+          filter: blur(45px);
+          animation: orbFloat 10s ease-in-out infinite alternate;
+          border-radius: 50%;
+        }
+
+        .orb-2 {
+          position: absolute;
+          bottom: -100px;
+          left: 15%;
+          width: 420px;
+          height: 420px;
+          background: radial-gradient(circle, rgba(16, 185, 129, 0.22) 0%, rgba(6, 182, 212, 0.1) 50%, transparent 70%);
+          filter: blur(55px);
+          animation: orbFloat 8s ease-in-out infinite alternate-reverse;
+          border-radius: 50%;
+        }
+
+        @keyframes orbFloat {
+          0% { transform: translate(0, 0) scale(1); }
+          100% { transform: translate(30px, 40px) scale(1.12); }
+        }
+
+        /* Scanner Beam */
+        .scanner {
+          position: absolute;
+          top: 0; left: 0; right: 0;
+          height: 3px;
+          background: linear-gradient(90deg, transparent, rgba(56, 189, 248, 0.8), rgba(168, 85, 247, 0.8), transparent);
+          box-shadow: 0 0 15px rgba(56, 189, 248, 0.7);
+          animation: scan 5s linear infinite;
+        }
+
+        @keyframes scan {
+          0% { top: -5px; opacity: 0; }
+          15% { opacity: 1; }
+          85% { opacity: 1; }
+          100% { top: 420px; opacity: 0; }
+        }
+
+        /* Top Pill Badge */
+        .top-badge {
+          display: inline-flex;
+          align-items: center;
+          gap: 8px;
+          padding: 6px 16px;
+          border-radius: 9999px;
+          background: rgba(30, 41, 59, 0.75);
+          border: 1px solid rgba(56, 189, 248, 0.35);
+          backdrop-filter: blur(12px);
+          font-size: 13px;
+          font-weight: 600;
+          color: #38bdf8;
+          box-shadow: 0 0 20px rgba(56, 189, 248, 0.15);
+          animation: pulseGlow 3s ease-in-out infinite;
+        }
+
+        .pulse-dot {
+          width: 8px;
+          height: 8px;
+          border-radius: 50%;
+          background: #10b981;
+          box-shadow: 0 0 10px #10b981;
+          animation: blink 1.5s infinite;
+        }
+
+        @keyframes blink {
+          0%, 100% { opacity: 1; transform: scale(1); }
+          50% { opacity: 0.4; transform: scale(0.85); }
+        }
+
+        @keyframes pulseGlow {
+          0%, 100% { border-color: rgba(56, 189, 248, 0.3); }
+          50% { border-color: rgba(168, 85, 247, 0.6); box-shadow: 0 0 25px rgba(168, 85, 247, 0.25); }
+        }
+
+        /* Title */
+        .title {
+          margin-top: 18px;
+          font-size: 46px;
+          font-weight: 800;
+          letter-spacing: -1.2px;
+          line-height: 1.15;
+          background: linear-gradient(135deg, #ffffff 0%, #cbd5e1 40%, #38bdf8 80%, #818cf8 100%);
+          -webkit-background-clip: text;
+          -webkit-text-fill-color: transparent;
+          filter: drop-shadow(0 2px 10px rgba(0,0,0,0.5));
+        }
+
+        .subtitle {
+          margin-top: 10px;
+          font-size: 18px;
+          color: #94a3b8;
+          max-width: 680px;
+          line-height: 1.5;
+        }
+
+        .badge-bar {
+          display: flex;
+          gap: 12px;
+          margin-top: 32px;
+        }
+
+        .pill {
+          display: flex;
+          align-items: center;
+          gap: 8px;
+          padding: 8px 18px;
+          background: rgba(15, 23, 42, 0.8);
+          border: 1px solid rgba(255, 255, 255, 0.08);
+          border-radius: 12px;
+          font-size: 13.5px;
+          font-weight: 600;
+          color: #e2e8f0;
+          box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+          transition: all 0.3s ease;
+        }
+
+        .pill svg {
+          width: 18px;
+          height: 18px;
+        }
+
+        .pill-blue { border-left: 3px solid #38bdf8; }
+        .pill-purple { border-left: 3px solid #a855f7; }
+        .pill-emerald { border-left: 3px solid #10b981; }
+        .pill-amber { border-left: 3px solid #f59e0b; }
+
+        /* Right Floating Terminal Card */
+        .terminal-preview {
+          position: absolute;
+          right: 50px;
+          bottom: 40px;
+          width: 360px;
+          background: rgba(13, 17, 23, 0.92);
+          border: 1px solid rgba(255, 255, 255, 0.12);
+          border-radius: 14px;
+          backdrop-filter: blur(20px);
+          box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7), 0 0 30px rgba(56, 189, 248, 0.15);
+          overflow: hidden;
+          animation: floatCard 6s ease-in-out infinite alternate;
+        }
+
+        @keyframes floatCard {
+          0% { transform: translateY(0px); }
+          100% { transform: translateY(-10px); }
+        }
+
+        .term-header {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          padding: 10px 14px;
+          background: rgba(22, 27, 34, 0.8);
+          border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .dots {
+          display: flex;
+          gap: 6px;
+        }
+        .dot { width: 10px; height: 10px; border-radius: 50%; }
+        .d-red { background: #ef4444; }
+        .d-yellow { background: #eab308; }
+        .d-green { background: #22c55e; }
+
+        .term-title {
+          font-size: 11px;
+          font-family: monospace;
+          color: #64748b;
+        }
+
+        .term-body {
+          padding: 16px;
+          font-family: 'Consolas', 'Fira Code', monospace;
+          font-size: 12px;
+          line-height: 1.6;
+        }
+
+        .t-green { color: #4ade80; }
+        .t-cyan { color: #38bdf8; }
+        .t-purple { color: #c084fc; }
+        .t-gray { color: #64748b; }
+      </style>
+
+      <div class="container">
+        <div class="grid-bg"></div>
+        <div class="orb-1"></div>
+        <div class="orb-2"></div>
+        <div class="scanner"></div>
+
+        <div class="top-badge">
+          <div class="pulse-dot"></div>
+          <span>ZERO-DEPENDENCY PURE JAVA 17+ &amp; MODERN CRM</span>
+        </div>
+
+        <h1 class="title">Smart Contact Manager</h1>
+        <p class="subtitle">
+          Lightning-fast CRM Engine built on Java SE Built-in HTTP Server, Dual Memory Indexing (<span style="color:#38bdf8">O(1)</span> Hash &amp; <span style="color:#a855f7">O(N log N)</span> Sorter), and Glassmorphism Web App.
+        </p>
+
+        <div class="badge-bar">
+          <div class="pill pill-blue">
+            <span style="color:#38bdf8">⚡</span> 0.25ms Latency
+          </div>
+          <div class="pill pill-purple">
+            <span style="color:#a855f7">🧠</span> Dual Indexing
+          </div>
+          <div class="pill pill-emerald">
+            <span style="color:#10b981">🔒</span> Strict Validation
+          </div>
+          <div class="pill pill-amber">
+            <span style="color:#f59e0b">🐳</span> Docker Native
+          </div>
+        </div>
+
+        <div class="terminal-preview">
+          <div class="term-header">
+            <div class="dots">
+              <div class="dot d-red"></div>
+              <div class="dot d-yellow"></div>
+              <div class="dot d-green"></div>
+            </div>
+            <div class="term-title">server.log — 8080</div>
+          </div>
+          <div class="term-body">
+            <span class="t-gray"># Starting SmartContactManager...</span><br/>
+            <span class="t-cyan">➜</span> REST Engine: <span class="t-green">ONLINE (port 8080)</span><br/>
+            <span class="t-cyan">➜</span> Storage: <span class="t-purple">HashMap &amp; ArrayList [Sync]</span><br/>
+            <span class="t-cyan">➜</span> CORS &amp; Static Handler: <span class="t-green">Ready</span><br/>
+            <span class="t-green">✔ System benchmark: 10k req @ 0.25ms</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </foreignObject>
+</svg>

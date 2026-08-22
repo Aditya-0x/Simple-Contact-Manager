@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="560" viewBox="0 0 1400 560">
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,6 L9,3 z" fill="#334155"/></marker>
+    <style>
+      .title { font: 700 30px Arial, sans-serif; fill: #0f172a; }
+      .label { font: 700 19px Arial, sans-serif; fill: #0f172a; text-anchor: middle; }
+      .small { font: 15px Arial, sans-serif; fill: #334155; text-anchor: middle; }
+      .box { stroke: #334155; stroke-width: 2.5; rx: 18; }
+      .arrow { stroke: #334155; stroke-width: 3; fill: none; marker-end: url(#arrow); }
+    </style>
+  </defs>
+  <rect width="1400" height="560" fill="#f8fafc"/>
+  <text x="700" y="60" class="title" text-anchor="middle">Contact Creation and Update Workflow</text>
+  <rect class="box" x="60" y="210" width="200" height="115" fill="#dbeafe"/><text class="label" x="160" y="255">User action</text><text class="small" x="160" y="285">Create or edit contact</text>
+  <rect class="box" x="330" y="210" width="200" height="115" fill="#ede9fe"/><text class="label" x="430" y="255">Form checks</text><text class="small" x="430" y="285">Required fields</text>
+  <rect class="box" x="600" y="210" width="200" height="115" fill="#fee2e2"/><text class="label" x="700" y="255">API validation</text><text class="small" x="700" y="285">Email, phone, duplicates</text>
+  <rect class="box" x="870" y="210" width="200" height="115" fill="#dcfce7"/><text class="label" x="970" y="255">Manager update</text><text class="small" x="970" y="285">Map and list synchronization</text>
+  <rect class="box" x="1140" y="210" width="200" height="115" fill="#fef3c7"/><text class="label" x="1240" y="255">UI refresh</text><text class="small" x="1240" y="285">Cards, stats and tags</text>
+  <path class="arrow" d="M260 267 L320 267"/><path class="arrow" d="M530 267 L590 267"/><path class="arrow" d="M800 267 L860 267"/><path class="arrow" d="M1070 267 L1130 267"/>
+  <text x="700" y="420" class="small" text-anchor="middle">A forced request query parameter is available when the user confirms a duplicate phone number or email address.</text>
+</svg>

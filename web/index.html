@@ -22,70 +22,71 @@
     </div>
     <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
     <div class="app-container">
-        <!-- Sidebar Dashboard -->
+        <!-- Sidebar Navigation & Contact List Pane -->
         <aside class="sidebar">
-            <div class="brand-section">
-                <div class="brand-logo-container">
-                    <svg class="brand-svg-logo" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <defs>
-                            <linearGradient id="logo-grad-1" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse">
-                                <stop offset="0%" stop-color="#6366f1" />
-                                <stop offset="100%" stop-color="#a855f7" />
-                            </linearGradient>
-                            <linearGradient id="logo-grad-2" x1="32" y1="0" x2="0" y2="32" gradientUnits="userSpaceOnUse">
-                                <stop offset="0%" stop-color="#06b6d4" />
-                                <stop offset="100%" stop-color="#3b82f6" />
-                            </linearGradient>
-                            <filter id="logo-glow" x="-20%" y="-20%" width="140%" height="140%">
-                                <feGaussianBlur stdDeviation="1.5" result="blur" />
-                                <feComposite in="SourceGraphic" in2="blur" operator="over" />
-                            </filter>
-                        </defs>
-                        <path d="M12 6C8.68629 6 6 8.68629 6 12C6 15.3137 8.68629 18 12 18H20C23.3137 18 26 20.6863 26 24C26 27.3137 23.3137 30 20 30H12" stroke="url(#logo-grad-2)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.5" />
-                        <path d="M20 6H12C8.68629 6 6 8.68629 6 12C6 15.3137 8.68629 18 12 18H20C23.3137 18 26 20.6863 26 24C26 27.3137 23.3137 30 20 30" stroke="url(#logo-grad-1)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" filter="url(#logo-glow)" />
-                        <circle cx="12" cy="18" r="2.5" fill="#ffffff" />
-                        <circle cx="20" cy="18" r="2.5" fill="#ffffff" />
-                    </svg>
-                    <span class="brand-name">SmartContact</span>
-                    <span class="brand-badge">v1.0</span>
+            <!-- Sidebar Window Header (Klarna Controls Toolbar) -->
+            <div class="sidebar-window-header">
+                <div class="header-left-actions">
+                    <button class="icon-pill-btn" id="sidebar-more-btn" title="More Options">
+                        <i class="fa-solid fa-ellipsis"></i>
+                    </button>
+                    <span class="klarna-brand-badge">Klarna UI</span>
+                </div>
+                <div class="header-right-actions">
+                    <button class="icon-pill-btn" id="open-analytics-btn" title="Workspace Analytics">
+                        <i class="fa-solid fa-chart-pie"></i>
+                    </button>
+                    <button class="icon-pill-btn" id="sidebar-layout-toggle" title="Toggle Layout View">
+                        <i class="fa-solid fa-table-columns"></i>
+                    </button>
                 </div>
             </div>
 
-            <!-- Dashboard Stats Widget -->
-            <div class="sidebar-section">
-                <div class="section-header">
-                    <h3 class="section-title">Overview</h3>
-                    <button class="sidebar-edit-icon" id="open-analytics-btn" title="View Workspace Analytics"><i class="fa-solid fa-chart-pie"></i></button>
-                </div>
-                <div class="unified-stats-card">
-                    <div class="stat-column">
-                        <span class="stat-num" id="stat-total">0</span>
-                        <span class="stat-label">Contacts</span>
+            <!-- Integrated Pill Search Bar -->
+            <div class="search-pill-wrapper">
+                <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                <input type="text" id="search-input" placeholder="Search contacts..." autocomplete="off">
+                <button class="mic-btn" id="mic-search-btn" title="Voice Search">
+                    <i class="fa-solid fa-microphone"></i>
+                </button>
+            </div>
+
+            <!-- Sidebar Scrollable Content Body -->
+            <div class="sidebar-scroll-body">
+                <!-- Section: Contacts List -->
+                <div class="sidebar-section">
+                    <div class="section-header">
+                        <h3 class="section-title">Contacts</h3>
+                        <span class="stat-badge" id="stat-total">0</span>
                     </div>
-                    <div class="stat-divider"></div>
+                    <div class="sidebar-contacts-list" id="sidebar-contacts-list">
+                        <!-- Dynamic Contact Rows (Title + Detail) populated via JS -->
+                    </div>
+                </div>
+
+                <!-- Section: Organizer Tags -->
+                <div class="sidebar-section">
+                    <div class="section-header">
+                        <h3 class="section-title">Organizer Tags</h3>
+                        <div class="header-action-group">
+                            <button class="clear-filter-btn" id="clear-tag-filter" style="display: none;">Clear</button>
+                            <button class="sidebar-edit-icon" id="open-tag-manager-btn" title="Manage Tags"><i class="fa-solid fa-sliders"></i></button>
+                        </div>
+                    </div>
+                    <div class="tags-list" id="tags-sidebar-list">
+                        <!-- Dynamic Tag Buttons -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Preferences / Theme Switcher Footer -->
+            <div class="sidebar-footer">
+                <div class="unified-stats-card">
                     <div class="stat-column">
                         <span class="stat-num" id="stat-favorites">0</span>
                         <span class="stat-label">Favorites</span>
                     </div>
                 </div>
-            </div>
-
-            <!-- Categories / Tags Filter -->
-            <div class="sidebar-section">
-                <div class="section-header">
-                    <h3 class="section-title">Organizer Tags</h3>
-                    <div class="header-action-group">
-                        <button class="clear-filter-btn" id="clear-tag-filter" style="display: none;">Clear</button>
-                        <button class="sidebar-edit-icon" id="open-tag-manager-btn" title="Manage Organizer Tags"><i class="fa-solid fa-sliders"></i></button>
-                    </div>
-                </div>
-                <div class="tags-list" id="tags-sidebar-list">
-                    <!-- Dynamic tag buttons will be inserted here -->
-                </div>
-            </div>
-
-            <!-- Preferences / Theme Switcher -->
-            <div class="sidebar-footer">
                 <div class="theme-switcher" id="theme-switcher">
                     <button class="theme-switcher-btn" data-theme="dark">
                         <i class="fa-regular fa-moon"></i> <span>Dark</span>
@@ -97,33 +98,42 @@
             </div>
         </aside>
 
-        <!-- Main Workspace -->
+        <!-- Main Detail & Workspace Pane -->
         <main class="main-content">
-            <!-- Mobile Header -->
+            <!-- Mobile Header (Visible on Mobile Viewports) -->
             <header class="mobile-header">
                 <button class="menu-toggle-btn" id="mobile-menu-btn" title="Open Menu">
                     <i class="fa-solid fa-bars"></i>
                 </button>
                 <div class="mobile-logo-wrap">
-                    <svg class="brand-svg-logo" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M12 6C8.68629 6 6 8.68629 6 12C6 15.3137 8.68629 18 12 18H20C23.3137 18 26 20.6863 26 24C26 27.3137 23.3137 30 20 30H12" stroke="url(#logo-grad-2)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.5" />
-                        <path d="M20 6H12C8.68629 6 6 8.68629 6 12C6 15.3137 8.68629 18 12 18H20C23.3137 18 26 20.6863 26 24C26 27.3137 23.3137 30 20 30" stroke="url(#logo-grad-1)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
-                        <circle cx="12" cy="18" r="2.5" fill="#ffffff" />
-                        <circle cx="20" cy="18" r="2.5" fill="#ffffff" />
-                    </svg>
                     <span class="brand-name">SmartContact</span>
                 </div>
                 <button class="mobile-add-btn" id="mobile-add-btn" title="Add Contact">
                     <i class="fa-solid fa-plus"></i>
                 </button>
             </header>
-            <!-- Toolbar Header -->
+
+            <!-- Main Pane Header Bar (iPad OS Glass Header) -->
             <header class="toolbar">
-                <div class="search-wrapper">
-                    <i class="fa-solid fa-magnifying-glass search-icon"></i>
-                    <input type="text" id="search-input" placeholder="Search by name, phone, email, company, or tag..." autocomplete="off">
+                <div class="pane-nav-left">
+                    <button class="pane-nav-btn" id="back-pane-btn" title="Back to All Contacts">
+                        <i class="fa-solid fa-chevron-left"></i>
+                    </button>
+                    <div class="view-toggle-group">
+                        <button class="icon-pill-btn active" id="view-split-btn" title="Split Detail View">
+                            <i class="fa-solid fa-square-poll-vertical"></i>
+                        </button>
+                        <button class="icon-pill-btn" id="view-grid-btn" title="Grid View">
+                            <i class="fa-solid fa-border-all"></i>
+                        </button>
+                    </div>
                 </div>
-                
+
+                <div class="pane-header-title">
+                    <h2 class="title-text" id="header-main-title">SmartContact <span class="klarna-highlight">is here.</span></h2>
+                    <span class="subtitle-text" id="header-main-subtitle">Address Book & CRM</span>
+                </div>
+
                 <div class="controls-wrapper">
                     <div class="select-wrapper">
                         <i class="fa-solid fa-arrow-down-a-z select-icon"></i>
@@ -155,15 +165,72 @@
                     </button>
                     <input type="file" id="import-file-input" style="display: none;" accept=".csv,.json">
 
-                    <button class="btn btn-primary" id="open-add-btn">
-                        <i class="fa-solid fa-user-plus"></i>
+                    <button class="btn btn-klarna-pink" id="open-add-btn">
+                        <i class="fa-solid fa-plus"></i>
                         <span>New Contact</span>
                     </button>
                 </div>
             </header>
 
-            <!-- Contacts Grid Container -->
+            <!-- Workspace Body Content -->
             <div class="content-body">
+                <!-- Selected Contact Detail Workspace Container -->
+                <div class="detail-workspace-card" id="detail-drawer" style="display: none;">
+                    <div class="detail-workspace-header">
+                        <div class="detail-profile-hero">
+                            <div class="drawer-avatar" id="drawer-avatar"></div>
+                            <div class="detail-hero-info">
+                                <h2 class="drawer-name" id="drawer-name">Contact Name</h2>
+                                <p class="drawer-company" id="drawer-company"><i class="fa-solid fa-briefcase"></i> Company</p>
+                                <span class="drawer-date" id="drawer-date">Added on YYYY-MM-DD</span>
+                            </div>
+                        </div>
+                        <div class="detail-hero-actions">
+                            <button class="fav-btn" id="drawer-fav-btn" title="Toggle Favorite">
+                                <i class="fa-regular fa-star"></i>
+                            </button>
+                            <button class="btn btn-secondary btn-icon-only" id="workspace-edit-btn" title="Edit Contact">
+                                <i class="fa-solid fa-pen-to-square"></i>
+                            </button>
+                            <button class="btn btn-danger btn-icon-only" id="workspace-delete-btn" title="Delete Contact">
+                                <i class="fa-solid fa-trash-can"></i>
+                            </button>
+                            <button class="close-drawer-btn-hide" id="close-drawer-btn" style="display: none;"></button>
+                        </div>
+                    </div>
+
+                    <div class="detail-workspace-grid">
+                        <div class="detail-info-block">
+                            <h3>Contact Information</h3>
+                            <div class="detail-row">
+                                <i class="fa-solid fa-phone"></i>
+                                <a href="" id="drawer-phone">Phone</a>
+                            </div>
+                            <div class="detail-row">
+                                <i class="fa-regular fa-envelope"></i>
+                                <a href="" id="drawer-email">Email</a>
+                            </div>
+                            <div class="drawer-tags-wrap" id="drawer-tags-wrap">
+                                <!-- Dynamic tag pills -->
+                            </div>
+                            <div class="detail-action-buttons">
+                                <button class="btn btn-secondary w-full" id="drawer-qr-btn">
+                                    <i class="fa-solid fa-qrcode"></i> Share Contact Card QR
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="detail-notes-block">
+                            <div class="notes-header-row">
+                                <h3>Notes / Log</h3>
+                                <div class="notes-status" id="notes-status">All changes saved</div>
+                            </div>
+                            <textarea id="drawer-notes-input" placeholder="Type contact follow-up details, meeting logs, or special instructions here... (saved automatically)"></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contacts Grid Container -->
                 <div class="contacts-grid" id="contacts-grid">
                     <!-- Dynamic Contact Cards loaded via JS -->
                 </div>

@@ -7,3 +7,17 @@
 .vscode/
 .idea/
 *.iml
+
+# Python cache & virtualenvs
+__pycache__/
+*.py[cod]
+*$py.class
+*.env
+.venv/
+env/
+
+# Browser & automation caches
+edge-profile*/
+chrome-profile*/
+*.log
+

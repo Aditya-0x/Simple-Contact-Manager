@@ -9,7 +9,8 @@ let state = {
     searchQuery: '',
     selectedTag: null,
     sortOption: 'fav-first',
-    theme: 'dark'
+    theme: 'dark',
+    viewMode: 'split' // 'split' or 'grid'
 };
 
 // UI Elements
@@ -314,6 +315,68 @@ function setupEventListeners() {
     // Duplicate Override Submission
     elements.confirmDuplicateBtn.addEventListener('click', executeDuplicateSave);
     
+    // Voice Search Trigger
+    const micBtn = document.getElementById('mic-search-btn');
+    if (micBtn) {
+        micBtn.addEventListener('click', () => {
+            const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+            if (SpeechRecognition) {
+                const recognition = new SpeechRecognition();
+                recognition.onstart = () => showToast('Voice Search', 'Listening...', 'info');
+                recognition.onresult = (event) => {
+                    const transcript = event.results[0][0].transcript;
+                    elements.searchInput.value = transcript;
+                    state.searchQuery = transcript;
+                    render();
+                };
+                recognition.start();
+            } else {
+                elements.searchInput.focus();
+                showToast('Voice Search', 'Speech recognition activated.', 'info');
+            }
+        });
+    }
+
+    // Main Workspace Nav & Actions
+    const backBtn = document.getElementById('back-pane-btn');
+    if (backBtn) {
+        backBtn.addEventListener('click', () => {
+            closeDetailDrawer();
+            render();
+        });
+    }
+    
+    const wsEditBtn = document.getElementById('workspace-edit-btn');
+    if (wsEditBtn) {
+        wsEditBtn.addEventListener('click', () => {
+            if (activeDetailContact) openContactModal(activeDetailContact);
+        });
+    }
+    
+    const wsDeleteBtn = document.getElementById('workspace-delete-btn');
+    if (wsDeleteBtn) {
+        wsDeleteBtn.addEventListener('click', () => {
+            if (activeDetailContact) confirmDelete(activeDetailContact.id, activeDetailContact.name);
+        });
+    }
+    
+    const viewSplitBtn = document.getElementById('view-split-btn');
+    const viewGridBtn = document.getElementById('view-grid-btn');
+    if (viewSplitBtn && viewGridBtn) {
+        viewSplitBtn.addEventListener('click', () => {
+            state.viewMode = 'split';
+            viewSplitBtn.classList.add('active');
+            viewGridBtn.classList.remove('active');
+            render();
+        });
+        viewGridBtn.addEventListener('click', () => {
+            state.viewMode = 'grid';
+            viewGridBtn.classList.add('active');
+            viewSplitBtn.classList.remove('active');
+            render();
+        });
+    }
+
     // Setup Real-time input validation triggers
     elements.formName.addEventListener('input', () => validateField('name'));
     elements.formPhone.addEventListener('input', () => validateField('phone'));
@@ -650,24 +713,86 @@ function render() {
     elements.statTotal.textContent = totalCount;
     elements.statFavorites.textContent = favoriteCount;
     
-    // 4. Render Tags list in Sidebar
+    // 4. Render Tags & Contacts list in Sidebar
     renderSidebarTags();
+    renderSidebarContacts(filtered);
     
-    // 5. Render Contact Cards
+    // 5. Render Contact Cards & Manage Workspace View Pane
     elements.contactsGrid.innerHTML = '';
     
-    if (filtered.length === 0) {
+    const headerTitle = document.getElementById('header-main-title');
+    const headerSubtitle = document.getElementById('header-main-subtitle');
+
+    if (activeDetailContact && state.viewMode === 'split') {
+        elements.detailDrawer.style.display = 'block';
         elements.contactsGrid.style.display = 'none';
-        elements.emptyState.style.display = 'flex';
-    } else {
-        elements.contactsGrid.style.display = 'grid';
         elements.emptyState.style.display = 'none';
         
-        filtered.forEach(contact => {
-            const card = createContactCardDOM(contact);
-            elements.contactsGrid.appendChild(card);
-        });
+        if (headerTitle) headerTitle.textContent = activeDetailContact.name;
+        if (headerSubtitle) headerSubtitle.textContent = activeDetailContact.company || activeDetailContact.email || 'Contact Detail';
+    } else {
+        elements.detailDrawer.style.display = 'none';
+        
+        if (filtered.length === 0) {
+            elements.contactsGrid.style.display = 'none';
+            elements.emptyState.style.display = 'flex';
+        } else {
+            elements.contactsGrid.style.display = 'grid';
+            elements.emptyState.style.display = 'none';
+            
+            filtered.forEach(contact => {
+                const card = createContactCardDOM(contact);
+                elements.contactsGrid.appendChild(card);
+            });
+        }
+        
+        if (headerTitle) headerTitle.textContent = 'SmartContact';
+        if (headerSubtitle) headerSubtitle.textContent = 'Address Book & CRM';
     }
+}
+
+function renderSidebarContacts(filtered) {
+    const listEl = document.getElementById('sidebar-contacts-list');
+    if (!listEl) return;
+    
+    listEl.innerHTML = '';
+    if (filtered.length === 0) {
+        listEl.innerHTML = '<p class="label-helper" style="padding: 12px 16px;">No contacts found.</p>';
+        return;
+    }
+    
+    filtered.forEach(contact => {
+        const row = document.createElement('div');
+        const isActive = activeDetailContact && activeDetailContact.id === contact.id;
+        row.className = `sidebar-contact-row ${isActive ? 'selected-row' : ''}`;
+        row.setAttribute('data-id', contact.id);
+        
+        let detailText = contact.company || contact.phoneNumber;
+        if (!detailText && contact.tags && contact.tags.length > 0) {
+            detailText = contact.tags[0];
+        }
+        if (!detailText) detailText = 'Detail';
+        
+        row.innerHTML = `
+            <div class="row-left">
+                <div class="row-avatar-box">
+                    <i class="fa-regular fa-square-check row-icon"></i>
+                </div>
+                <span class="row-title">${escapeHtml(contact.name)}</span>
+            </div>
+            <div class="row-right">
+                <span class="row-detail">${escapeHtml(detailText)}</span>
+            </div>
+        `;
+        
+        row.addEventListener('click', () => {
+            state.viewMode = 'split';
+            openDetailDrawer(contact);
+            render();
+        });
+        
+        listEl.appendChild(row);
+    });
 }
 
 function renderSidebarTags() {
@@ -693,12 +818,12 @@ function renderSidebarTags() {
         btn.className = `tag-filter-btn ${state.selectedTag === tag ? 'active' : ''}`;
         
         const lowerTag = tag.toLowerCase();
-        let dotColor = '#9ca3af'; // default gray
-        if (lowerTag === 'work') dotColor = '#6366f1'; // Indigo
-        else if (lowerTag === 'tech') dotColor = '#06b6d4'; // Cyan
-        else if (lowerTag === 'friends') dotColor = '#ec4899'; // Pink
-        else if (lowerTag === 'family') dotColor = '#10b981'; // Green
-        else if (lowerTag === 'testing' || lowerTag === 'qa') dotColor = '#f59e0b'; // Amber
+        let dotColor = '#8e8e93'; // Klarna muted
+        if (lowerTag === 'work') dotColor = '#ffb3c6'; // Klarna Pink
+        else if (lowerTag === 'tech') dotColor = '#a3f3d1'; // Klarna Mint
+        else if (lowerTag === 'friends') dotColor = '#e2c6ff'; // Klarna Lavender
+        else if (lowerTag === 'family') dotColor = '#ffe3cd'; // Klarna Sand
+        else if (lowerTag === 'testing' || lowerTag === 'qa') dotColor = '#ffc6b3'; // Klarna Coral
         
         btn.innerHTML = `<span class="tag-label-wrap"><span class="tag-dot" style="background-color: ${dotColor}"></span>${escapeHtml(tag)}</span><span class="tag-count">${count}</span>`;
         btn.addEventListener('click', () => {

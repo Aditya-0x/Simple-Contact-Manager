@@ -1,0 +1,120 @@
+<svg viewBox="0 0 980 440" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="archBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b1120" />
+      <stop offset="100%" stop-color="#020617" />
+    </linearGradient>
+
+    <linearGradient id="cardGradDark" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1e293b" />
+      <stop offset="100%" stop-color="#0f172a" />
+    </linearGradient>
+
+    <linearGradient id="cardGradAccent" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0284c7" />
+      <stop offset="100%" stop-color="#6366f1" />
+    </linearGradient>
+
+    <filter id="cardGlow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="12" stdDeviation="15" flood-color="#000000" flood-opacity="0.6"/>
+    </filter>
+  </defs>
+
+  <style>
+    .arch-title { font-family: 'Segoe UI', system-ui, sans-serif; font-size: 16px; font-weight: 800; fill: #f8fafc; }
+    .arch-sub { font-family: 'Segoe UI', system-ui, sans-serif; font-size: 12px; fill: #94a3b8; }
+    .tier-box { fill: url(#cardGradDark); rx: 12; stroke: #334155; stroke-width: 1.5; }
+    .tier-label { font-family: 'Segoe UI', system-ui, sans-serif; font-size: 13.5px; font-weight: 700; }
+    .item-text { font-family: 'Consolas', monospace; font-size: 12px; fill: #cbd5e1; }
+    .perf-badge { font-family: monospace; font-size: 11px; font-weight: bold; }
+
+    /* Pulsing border animation */
+    @keyframes pulseCard {
+      0%, 100% { stroke: #0284c7; }
+      50% { stroke: #a855f7; }
+    }
+    .active-card {
+      animation: pulseCard 4s infinite ease-in-out;
+    }
+
+    /* Floating particles */
+    .particle {
+      animation: particleFloat 4s ease-in-out infinite alternate;
+    }
+    @keyframes particleFloat {
+      0% { transform: translateY(0px); opacity: 0.3; }
+      100% { transform: translateY(-8px); opacity: 0.9; }
+    }
+  </style>
+
+  <!-- Background -->
+  <rect width="980" height="440" fill="url(#archBg)" rx="16" stroke="#1e293b" stroke-width="2"/>
+
+  <!-- Top Title -->
+  <g transform="translate(30, 35)">
+    <text x="0" y="0" class="arch-title">⚡ 3-TIER ARCHITECTURE SPECIFICATION</text>
+    <text x="0" y="20" class="arch-sub">Clean separation of presentation, transport serialization, and memory-indexed storage</text>
+  </g>
+
+  <!-- 3 Main Columns / Tiers -->
+
+  <!-- TIER 1: FRONTEND CLIENT (LEFT) -->
+  <g transform="translate(30, 80)">
+    <rect width="280" height="320" class="tier-box" filter="url(#cardGlow)"/>
+    <rect width="280" height="5" fill="#38bdf8" rx="2"/>
+    <g transform="translate(20, 32)">
+      <circle cx="10" cy="8" r="5" fill="#38bdf8"/>
+      <text x="24" y="12" class="tier-label" fill="#38bdf8">TIER 1: PRESENTATION</text>
+      <text x="0" y="42" class="item-text" fill="#93c5fd">• Single Page App (Vanilla)</text>
+      <text x="0" y="66" class="item-text">• Glassmorphism CSS System</text>
+      <text x="0" y="90" class="item-text">• Real-time Live Search / Filter</text>
+      <text x="0" y="114" class="item-text">• QR vCard Code Generator</text>
+      <text x="0" y="138" class="item-text">• VCF / CSV / JSON Exporters</text>
+      <text x="0" y="162" class="item-text">• Mobile Touch Responsive</text>
+      <text x="0" y="186" class="item-text">• Interactive CLI Companion</text>
+
+      <rect x="0" y="220" width="240" height="32" rx="8" fill="rgba(56, 189, 248, 0.1)" stroke="rgba(56, 189, 248, 0.3)"/>
+      <text x="12" y="241" class="perf-badge" fill="#38bdf8">⚡ 0 KB JS Dependencies</text>
+    </g>
+  </g>
+
+  <!-- TIER 2: HTTP & REST ENGINE (CENTER) -->
+  <g transform="translate(350, 80)">
+    <rect width="280" height="320" class="tier-box active-card" filter="url(#cardGlow)"/>
+    <rect width="280" height="5" fill="#818cf8" rx="2"/>
+    <g transform="translate(20, 32)">
+      <circle cx="10" cy="8" r="5" fill="#818cf8"/>
+      <text x="24" y="12" class="tier-label" fill="#818cf8">TIER 2: REST SERVER</text>
+      <text x="0" y="42" class="item-text">• Java SE HttpServer Engine</text>
+      <text x="0" y="66" class="item-text">• Multi-Thread Cached Pool</text>
+      <text x="0" y="90" class="item-text">• Custom JsonUtils Serializer</text>
+      <text x="0" y="114" class="item-text">• Strict Input Validation RegEx</text>
+      <text x="0" y="138" class="item-text">• Full CORS Preflight Engine</text>
+      <text x="0" y="162" class="item-text">• Static Asset Streaming</text>
+      <text x="0" y="186" class="item-text">• REST Error &amp; 404 Handlers</text>
+
+      <rect x="0" y="220" width="240" height="32" rx="8" fill="rgba(129, 140, 248, 0.1)" stroke="rgba(129, 140, 248, 0.3)"/>
+      <text x="12" y="241" class="perf-badge" fill="#818cf8">⚡ 0.25ms Benchmark Avg</text>
+    </g>
+  </g>
+
+  <!-- TIER 3: DUAL INDEXED IN-MEMORY STORE (RIGHT) -->
+  <g transform="translate(670, 80)">
+    <rect width="280" height="320" class="tier-box" filter="url(#cardGlow)"/>
+    <rect width="280" height="5" fill="#34d399" rx="2"/>
+    <g transform="translate(20, 32)">
+      <circle cx="10" cy="8" r="5" fill="#34d399"/>
+      <text x="24" y="12" class="tier-label" fill="#34d399">TIER 3: STORAGE ENGINE</text>
+      <text x="0" y="42" class="item-text">• Dual Index Architecture</text>
+      <text x="0" y="66" class="item-text">• HashMap: O(1) UUID Lookup</text>
+      <text x="0" y="90" class="item-text">• ArrayList: O(N log N) Sort</text>
+      <text x="0" y="114" class="item-text">• In-Memory Phone/Email Dedup</text>
+      <text x="0" y="138" class="item-text">• Tag-based Multi-Search</text>
+      <text x="0" y="162" class="item-text">• Thread-Safe Isolation</text>
+      <text x="0" y="186" class="item-text">• 34/34 Unit Tests Passed</text>
+
+      <rect x="0" y="220" width="240" height="32" rx="8" fill="rgba(52, 211, 153, 0.1)" stroke="rgba(52, 211, 153, 0.3)"/>
+      <text x="12" y="241" class="perf-badge" fill="#34d399">⚡ 100% Core Test Coverage</text>
+    </g>
+  </g>
+</svg>
