@@ -6,13 +6,17 @@ import java.util.List;
 // Verifies the core business logic of the ContactManager.
 public class ContactManagerTest {
     public static void main(String[] args) {
-        System.out.println("Running Smart Contact Manager Tests...\n");
+        System.out.println("Running Recall Tests...\n");
 
         verifyAddAndRetrieve();
         verifyDuplicateValidation();
         verifySearchFeatures();
         verifySortingLogic();
         verifyUpdateAndDeletion();
+        verifyNotesAndPhoneSearch();
+        verifyQueryAndSorting();
+        verifyJsonRoundTripAndValidation();
+        verifyDuplicateIdReplacement();
 
         System.out.println("\nAll tests completed and verified successfully!");
     }
@@ -137,5 +141,76 @@ public class ContactManagerTest {
         assertEquals(true, deleteResult, "Delete existing contact");
         assertEquals(0, manager.getAllContacts().size(), "Verify list size is zero after deletion");
         assertEquals(null, manager.getContactById(contact.getId()), "Verify lookup returns null for deleted contact");
+    }
+
+    private static void verifyNotesAndPhoneSearch() {
+        ContactManager manager = new ContactManager();
+        Contact c1 = new Contact("Eve Adams", "+1 (555) 010-2030", "eve@acme.engineering", "Acme", Arrays.asList("VIP"), false, "Met at JavaConf keynote", "", "2026-01-01");
+        manager.addContact(c1);
+
+        assertEquals(1, manager.search("javaconf").size(), "Search matches notes case-insensitively");
+        assertEquals(1, manager.search("5550102030").size(), "Search matches normalized phone digits");
+        Contact c2 = new Contact("Ben Lee", "+15559990002", "ben@example.com", "Other", Arrays.asList("Work"), false, "Regular note", "", "2026-01-01");
+        manager.addContact(c2);
+        assertEquals(0, manager.search("line2").size(), "Alphanumeric query 'line2' does not falsely match digit '2' in phones");
+        assertEquals(0, manager.search("nonexistent").size(), "Search returns empty list when no field matches");
+    }
+
+    private static void verifyQueryAndSorting() {
+        ContactManager manager = new ContactManager();
+        Contact c1 = new Contact("Zoe", "+15551110001", "zoe@example.com", "Alpha", Arrays.asList("Work"), false);
+        Contact c2 = new Contact("Aaron", "+15551110002", "aaron@example.com", "Alpha", Arrays.asList("Work"), true);
+        Contact c3 = new Contact("Mia", "+15551110003", "mia@example.com", "Beta", Arrays.asList("Friends"), false);
+        manager.addContact(c1);
+        manager.addContact(c2);
+        manager.addContact(c3);
+
+        List<Contact> asc = manager.query("alpha", "name_asc");
+        assertEquals(2, asc.size(), "Query filters by text ('alpha')");
+        assertEquals("Aaron", asc.get(0).getName(), "Query sorts name_asc 1st");
+        assertEquals("Zoe", asc.get(1).getName(), "Query sorts name_asc 2nd");
+
+        List<Contact> desc = manager.query(null, "name_desc");
+        assertEquals("Zoe", desc.get(0).getName(), "Query sorts name_desc 1st");
+
+        List<Contact> fav = manager.query(null, "favorite");
+        assertEquals("Aaron", fav.get(0).getName(), "Query sorts favorite first");
+    }
+
+    private static void verifyJsonRoundTripAndValidation() {
+        Contact original = new Contact("id123", "O'Brien \"Ace\"", "+15554443333", "ace@domain.technology", "Path\\Co", Arrays.asList("Tag \"1\"", "Dev"), true, "Line 1\nLine 2 \\ end", "", "2026-02-02");
+        String json = JsonUtils.toJson(original);
+        Contact parsed = JsonUtils.fromJson(json);
+
+        assertEquals("O'Brien \"Ace\"", parsed.getName(), "JSON round-trip preserves escaped quotes in name");
+        assertEquals("Path\\Co", parsed.getCompany(), "JSON round-trip preserves backslash in company");
+        assertEquals("Line 1\nLine 2 \\ end", parsed.getNotes(), "JSON round-trip preserves newlines and backslashes in notes");
+        assertEquals(Arrays.asList("Tag \"1\"", "Dev"), parsed.getTags(), "JSON round-trip preserves escaped quotes in tags");
+        assertEquals(true, parsed.isFavorite(), "JSON round-trip preserves isFavorite");
+
+        Contact alias = JsonUtils.fromJson("{\"name\":\"Test\",\"phoneNumber\":\"+15551231234\",\"email\":\"t@example.com\",\"favorite\":true}");
+        assertEquals(true, alias.isFavorite(), "JSON parser accepts 'favorite' alias");
+
+        assertEquals(true, InputValidator.isValidEmail("user@acme.engineering"), "InputValidator accepts long modern TLD");
+        assertEquals(false, InputValidator.isValidEmail("bad-email"), "InputValidator rejects malformed email");
+
+        boolean rejectedBadJson = false;
+        try {
+            JsonUtils.fromJson("{invalid");
+        } catch (IllegalArgumentException e) {
+            rejectedBadJson = true;
+        }
+        assertEquals(true, rejectedBadJson, "JSON parser rejects malformed JSON");
+    }
+
+    private static void verifyDuplicateIdReplacement() {
+        ContactManager manager = new ContactManager();
+        Contact first = new Contact("dup-id", "First", "+15550001111", "first@example.com", "", null, false);
+        Contact second = new Contact("dup-id", "Second", "+15550002222", "second@example.com", "", null, true);
+        manager.addContact(first);
+        manager.addContact(second);
+
+        assertEquals(1, manager.getAllContacts().size(), "Duplicate ID replaces instead of duplicating list entry");
+        assertEquals("Second", manager.getContactById("dup-id").getName(), "Duplicate ID keeps latest record");
     }
 }

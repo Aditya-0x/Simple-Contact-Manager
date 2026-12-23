@@ -1,17 +1,18 @@
 <div align="center">
 
 <a href="https://github.com/Aditya-0x/Simple-Contact-Manager">
-  <img src="docs/assets/banner_animated.svg" alt="Smart Contact Manager Animated Banner" width="100%"/>
+  <img src="docs/assets/banner_animated.svg" alt="Recall (Smart Contact Manager) Animated Banner" width="100%"/>
 </a>
 
 <br/><br/>
 
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-Render-46E3B7?style=for-the-badge&logo=render&logoColor=white)](https://simple-contact-manager-ypka.onrender.com/)
 [![Java 17+](https://img.shields.io/badge/Java-17%2B%20SE-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white)](https://openjdk.org/)
 [![Zero Dependencies](https://img.shields.io/badge/Dependencies-0%20(Pure%20Java)-00D26A?style=for-the-badge&logo=codeforces&logoColor=white)](#-zero-dependency-architecture)
 [![REST API](https://img.shields.io/badge/REST%20API-Port%208080-0ea5e9?style=for-the-badge&logo=fastapi&logoColor=white)](#-rest-api-reference)
 [![Latency](https://img.shields.io/badge/Mean%20Latency-0.25%20ms-8b5cf6?style=for-the-badge&logo=speedtest&logoColor=white)](#-performance--benchmarks)
 [![Docker Ready](https://img.shields.io/badge/Docker-Ready-2496ED?style=for-the-badge&logo=docker&logoColor=white)](#-docker-quickstart)
-[![Test Suite](https://img.shields.io/badge/Tests-34%2F34%20Passing-10b981?style=for-the-badge&logo=checkmarx&logoColor=white)](#-automated-testing--verification)
+[![Test Suite](https://img.shields.io/badge/Tests-54%2F54%20Passing-10b981?style=for-the-badge&logo=checkmarx&logoColor=white)](#-automated-testing--verification)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=for-the-badge)](LICENSE)
 
 <br/>
@@ -19,6 +20,7 @@
 <h3>⚡ Ultra-Fast, Zero-Dependency In-Memory CRM Engine with Glassmorphic Web Client</h3>
 
 <p align="center">
+  <a href="https://simple-contact-manager-ypka.onrender.com/"><b>🚀 Live Demo</b></a> •
   <a href="#-quick-start"><b>Quick Start</b></a> •
   <a href="#-animated-architecture--flowcharts"><b>Architecture &amp; Flow</b></a> •
   <a href="#-key-features"><b>Features</b></a> •
@@ -34,9 +36,11 @@
 
 ## 🌟 Executive Overview
 
-**Smart Contact Manager** is a high-performance, full-stack CRM application engineered from scratch in **pure, zero-dependency Java SE**. It eliminates bloated third-party frameworks (such as Spring Boot or external JSON parsers) by utilizing Java's built-in `com.sun.net.httpserver`, a custom regex-based JSON tokenizer, and a **Dual-Memory Indexing Engine** (`HashMap<String, Contact>` for $\mathcal{O}(1)$ random access alongside `ArrayList<Contact>` for stream-filtered queries).
+**Recall** *(formerly Smart Contact Manager)* is a high-performance, full-stack CRM application engineered from scratch in **pure, zero-dependency Java SE**. It eliminates bloated third-party frameworks (such as Spring Boot or external JSON parsers) by utilizing Java's built-in `com.sun.net.httpserver`, a custom zero-dependency JSON parser, and a **Dual-Memory Indexing Engine** (`HashMap<String, Contact>` for $\mathcal{O}(1)$ random access alongside `ArrayList<Contact>` for stream-filtered queries).
 
 Coupled with a **Glassmorphic Single Page Web Client (SPA)**, the system provides sub-millisecond API response latency ($0.25\text{ ms}$ average), real-time instant search, vCard QR generation, multi-format import/export (VCF/CSV/JSON), and an interactive terminal CLI companion.
+
+> **🌐 Live Demo:** [https://simple-contact-manager-ypka.onrender.com/](https://simple-contact-manager-ypka.onrender.com/) *(Hosted on Render; free-tier instances may take ~30–60s to wake from cold start, and contacts are stored in memory so data resets on restart.)*
 
 ---
 
@@ -111,7 +115,7 @@ flowchart TD
 
 ## 📊 Performance & Benchmarks
 
-Compared to traditional framework-heavy architectures (e.g., Spring Boot, Tomcat, Jackson/Gson), Smart Contact Manager achieves a fraction of the memory footprint and near-zero latency overhead:
+Compared to traditional framework-heavy architectures (e.g., Spring Boot, Tomcat, Jackson/Gson), Recall achieves a fraction of the memory footprint and near-zero latency overhead:
 
 <div align="center">
   <img src="docs/assets/fig5_latency_eval.png" alt="Latency Benchmark" width="48%"/>
@@ -120,7 +124,7 @@ Compared to traditional framework-heavy architectures (e.g., Spring Boot, Tomcat
 
 ### Benchmark Metrics
 
-| Metric | Smart Contact Manager (Pure Java) | Traditional Enterprise Stack (Spring Boot) |
+| Metric | Recall (Pure Java) | Traditional Enterprise Stack (Spring Boot) |
 | :--- | :--- | :--- |
 | **Cold Start Time** | **< 0.12 seconds** | ~2.5 - 4.8 seconds |
 | **Memory Footprint (RSS)** | **~18 MB** | ~180 - 320 MB |
@@ -197,8 +201,9 @@ The embedded HTTP server exposes full REST endpoints under `/api/contacts` with 
 | :--- | :--- | :--- | :--- |
 | `GET` | `/api/contacts` | Retrieve list of all contacts (supports `?q=query` & `?sort=name_asc\|name_desc\|favorite`) | `200 OK` |
 | `GET` | `/api/contacts/{id}` | Retrieve specific contact details by unique ID | `200 OK` / `404 Not Found` |
-| `POST` | `/api/contacts` | Create a new contact with payload validation & dedup checks | `201 Created` / `400 Bad Request` |
-| `PUT` | `/api/contacts/{id}` | Update existing contact details | `200 OK` / `404 Not Found` |
+| `POST` | `/api/contacts` | Create a new contact with validation & dedup checks (append `?force=true` to bypass duplicate warning) | `201 Created` / `400 Bad Request` / `409 Conflict` |
+| `PUT` | `/api/contacts/{id}` | Update existing contact details (append `?force=true` to bypass duplicate warning) | `200 OK` / `400 Bad Request` / `404 Not Found` / `409 Conflict` |
+| `POST` | `/api/contacts/{id}/favorite` | Toggle favorite status for a contact | `200 OK` / `404 Not Found` |
 | `DELETE`| `/api/contacts/{id}` | Remove contact by ID | `200 OK` / `404 Not Found` |
 | `OPTIONS`| `/*` | CORS preflight negotiation (`*`, headers, methods) | `204 No Content` |
 
@@ -214,10 +219,11 @@ The embedded HTTP server exposes full REST endpoints under `/api/contacts` with 
   "email": "sarah.connor@cyberdyne.com",
   "company": "Cyberdyne Systems",
   "tags": ["Executive", "VIP", "Tech"],
-  "favorite": true,
+  "isFavorite": true,
   "notes": "Key technical advisor for distributed systems."
 }
 ```
+*(Input payloads also accept `"favorite"` as an alias for `"isFavorite"`.)*
 </details>
 
 <details>
@@ -232,7 +238,7 @@ The embedded HTTP server exposes full REST endpoints under `/api/contacts` with 
     "email": "sarah.connor@cyberdyne.com",
     "company": "Cyberdyne Systems",
     "tags": ["Executive", "VIP", "Tech"],
-    "favorite": true,
+    "isFavorite": true,
     "notes": "Key technical advisor for distributed systems.",
     "dateAdded": "2026-08-22"
   }
@@ -258,7 +264,7 @@ java -cp bin src.ContactManagerTest
 
 **Output:**
 ```text
-Running Smart Contact Manager Tests...
+Running Recall Tests...
 
 ✅ PASS: Retrieve contact by its short ID
 ✅ PASS: Verify total contact count is 1
@@ -271,7 +277,7 @@ Running Smart Contact Manager Tests...
 ✅ PASS: Exclude current contact ID from duplicate email check
 ✅ PASS: Validate a non-duplicate email
 ...
-All tests completed and verified successfully! (34/34 Passed)
+All tests completed and verified successfully! (54/54 Passed)
 ```
 
 ---

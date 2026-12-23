@@ -33,7 +33,7 @@ public class SmartContactManagerApp {
             System.err.println("⚠️  Unable to start Web Server on port " + port + ": " + e.getMessage());
         }
 
-        showWelcomeBanner();
+        showWelcomeBanner(port);
 
         boolean running = true;
         while (running) {
@@ -63,12 +63,12 @@ public class SmartContactManagerApp {
         }
     }
 
-    private static void showWelcomeBanner() {
+    private static void showWelcomeBanner(int port) {
         System.out.println("┌────────────────────────────────────────────────────────┐");
-        System.out.println("│              ✦ SMART CONTACT MANAGER ✦                 │");
+        System.out.println("│              ✦ RECALL — PEOPLE & NOTES ✦               │");
         System.out.println("│       An intuitive, clean & modern organizer           │");
         System.out.println("├────────────────────────────────────────────────────────┤");
-        System.out.println("│       👉 Web Interface: http://localhost:8080          │");
+        System.out.printf("│       👉 Web Interface: http://localhost:%-5d         │%n", port);
         System.out.println("└────────────────────────────────────────────────────────┘");
     }
 
@@ -259,7 +259,8 @@ public class SmartContactManagerApp {
             isFavorite = favInput.equals("y") || favInput.equals("yes");
         }
 
-        Contact updatedContact = new Contact(id, name, phone, email, company, tags, isFavorite);
+        Contact updatedContact = new Contact(id, name, phone, email, company, tags, isFavorite,
+                current.getNotes(), current.getAvatar(), current.getDateAdded());
         manager.updateContact(id, updatedContact);
         System.out.println("\n✅ Contact updated successfully!");
     }
@@ -345,7 +346,7 @@ public class SmartContactManagerApp {
         try {
             return scanner.nextLine();
         } catch (Exception e) {
-            System.out.println("\n[System] Console input closed. Web interface remains active at http://localhost:8080");
+            System.out.println("\n[System] Console input closed. Web interface remains active.");
             keepWebServerAlive();
             return "";
         }
