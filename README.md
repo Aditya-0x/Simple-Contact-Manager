@@ -51,7 +51,7 @@ Coupled with a **Glassmorphic Single Page Web Client (SPA)**, the system provide
 The following interactive animated diagram illustrates the path of incoming client requests through the validation layer, memory structures, and response serialization engine:
 
 <div align="center">
-  <img src="docs/assets/flowchart_animated.svg" alt="Animated Data Flowchart" width="100%"/>
+  <img src="docs/assets/flowchart_v2.svg" alt="Animated Data Flowchart" width="100%"/>
 </div>
 
 <br/>
