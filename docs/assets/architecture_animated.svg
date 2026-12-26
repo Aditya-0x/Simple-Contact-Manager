@@ -111,7 +111,7 @@
       <text x="0" y="114" class="item-text">• In-Memory Phone/Email Dedup</text>
       <text x="0" y="138" class="item-text">• Tag-based Multi-Search</text>
       <text x="0" y="162" class="item-text">• Thread-Safe Isolation</text>
-      <text x="0" y="186" class="item-text">• 34/34 Unit Tests Passed</text>
+      <text x="0" y="186" class="item-text">• 54/54 Unit Tests Passed</text>
 
       <rect x="0" y="220" width="240" height="32" rx="8" fill="rgba(52, 211, 153, 0.1)" stroke="rgba(52, 211, 153, 0.3)"/>
       <text x="12" y="241" class="perf-badge" fill="#34d399">⚡ 100% Core Test Coverage</text>
